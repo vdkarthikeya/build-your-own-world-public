@@ -6,6 +6,27 @@ Java dungeon-crawler with deterministic, seed-based procedural world generation.
 
 Build a large, well-structured project from scratch: a tile-based game where the player explores a procedurally generated world, fights enemies in quiz battles, and collects health kits to survive. Every world has to be reproducible from a seed, including after a save and reload. Built as a course project for a Data Structures course at UC Berkeley.
 
+## Workflow
+
+```mermaid
+flowchart TD
+    A["Seed"] --> B["Place non-overlapping rooms"]
+    B --> C["Kruskal's algorithm picks<br/>the room-to-room edges (MST)"]
+    C --> D["Carve L-shaped hallways"]
+    D --> E["One BFS distance map"]
+    E --> F["Spawn enemies and health kits<br/>spread out by distance"]
+    F --> G["Game loop"]
+    G --> H["Click to move: BFS shortest path,<br/>animated"]
+    G --> I["Enemies chase along BFS paths"]
+    I --> J{"Enemy reaches the player?"}
+    J -- yes --> K["Quiz battle screen<br/>over the saved world state"]
+    K --> G
+    J -- no --> G
+    G --> L["Save: seed + move history"]
+    L --> M["Load: replay the moves<br/>to rebuild the same world"]
+    M --> G
+```
+
 ## Approach
 
 - **World generation:** places non-overlapping rooms from a seed and connects them with L-shaped hallways along a minimum spanning tree built with Kruskal's algorithm, so every room is reachable with minimal total hallway length.
@@ -25,4 +46,4 @@ Java, StdDraw.
 
 ## Code availability
 
-This project was completed as coursework. Per course policy, solution code isn't posted publicly here. I'm glad to walk through the implementation directly, reach out at vdkarthikeya@berkeley.edu.
+This project was completed as coursework. Per course policy, solution code is not posted publicly here. I am glad to walk through the implementation directly. Reach out at vdkarthikeya@berkeley.edu.

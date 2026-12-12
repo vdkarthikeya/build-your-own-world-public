@@ -2,6 +2,10 @@
 
 Java dungeon-crawler with deterministic, seed-based procedural world generation.
 
+<p align="center"><img src="assets/world.webp" alt="A dungeon generated from seed 61: rooms joined by hallways, red enemy tiles, health kits, and a purple path drawn to the player" width="800"></p>
+
+A world generated from seed 61. The purple line is the shortest path the game drew for the avatar. This is a real frame from the game, not a mockup.
+
 ## Problem
 
 Build a large, well-structured project from scratch: a tile-based game where the player explores a procedurally generated world, fights enemies in quiz battles, and collects health kits to survive. Every world has to be reproducible from a seed, including after a save and reload. Built as a course project for a Data Structures course at UC Berkeley.
